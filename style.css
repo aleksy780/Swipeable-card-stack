@@ -1,0 +1,242 @@
+:root {
+  --background-dark: linear-gradient(120deg, #181a23 0%, #24263b 100%);
+  --card-max-width: 510px;
+  --card-radius: 34px;
+  --card-shadow: 0 18px 56px 0 rgba(31, 15, 41, 0.35),
+    0 2px 20px 0 rgba(255, 215, 90, 0.12);
+  --card-gradient: linear-gradient(
+    135deg,
+    rgba(36, 39, 56, 0.98) 0%,
+    rgba(24, 26, 35, 0.98) 100%
+  );
+  --glass-gradient: linear-gradient(
+    135deg,
+    rgba(255, 215, 90, 0.09) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  --card-border: 2.5px solid rgba(255, 215, 90, 0.33);
+  --card-glow: 0 0 48px 12px rgba(255, 215, 90, 0.22);
+  --gold: #ffd75a;
+  --gold-light: #fff4bd;
+  --text-main: #fff6e0;
+  --text-accent: #e8e1c2;
+  --indicator-inactive: #23263a;
+  --indicator-active: #ffd75a;
+  --indicator-glow: 0 0 22px #ffd75a, 0 2px 16px #fff4bd;
+}
+
+body {
+  background: var(--background-dark);
+  min-height: 100vh;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.swipeable-cards-wrapper {
+  width: 100%;
+  max-width: var(--card-max-width);
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+  touch-action: pan-x;
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow), var(--card-glow);
+  background: rgba(34, 34, 44, 0.85);
+  backdrop-filter: blur(7px) saturate(1.3);
+}
+
+.swipeable-cards {
+  display: flex;
+  flex-direction: row;
+  transition: transform 0.48s cubic-bezier(0.7, 0.27, 0.26, 0.97);
+  will-change: transform;
+}
+
+.swipeable-card {
+  flex: 0 0 100%;
+  width: 100%;
+  min-height: 400px;
+  box-sizing: border-box;
+  background: var(--card-gradient);
+  border-radius: var(--card-radius);
+  border: var(--card-border);
+  box-shadow: var(--card-shadow), 0 0 30px 5px rgba(255, 215, 90, 0.13);
+  margin: 0;
+  padding: 70px 38px 46px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+.swipeable-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-gradient);
+  box-shadow: 0 1px 24px 0 rgba(255, 215, 90, 0.17);
+  pointer-events: none;
+  z-index: 1;
+}
+.swipeable-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+  border-top-left-radius: var(--card-radius);
+  border-top-right-radius: var(--card-radius);
+  filter: blur(1px);
+  box-shadow: 0 0 28px var(--gold-light);
+  z-index: 2;
+}
+
+.swipeable-card .icon {
+  font-size: 3rem;
+  margin-bottom: 28px;
+  color: var(--gold);
+  text-shadow: 0 0 12px #ffd75a, 0 0 18px #fff4bd;
+  z-index: 2;
+  position: relative;
+}
+
+.gold-foil {
+  font-size: 2.7rem;
+  font-weight: 900;
+  margin: 0 0 22px 0;
+  letter-spacing: -0.5px;
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(
+    92deg,
+    #ffd75a 0%,
+    #fff4bd 40%,
+    #23263a 60%,
+    #ffd75a 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gold-shine 2.2s linear infinite;
+}
+@keyframes gold-shine {
+  0% {
+    background-position: -220px 0;
+  }
+  100% {
+    background-position: 220px 0;
+  }
+}
+
+.swipeable-card p {
+  font-size: 1.22rem;
+  color: var(--text-accent);
+  margin: 0 0 12px 0;
+  line-height: 1.72;
+  z-index: 2;
+  position: relative;
+}
+
+.swipe-indicators {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  z-index: 3;
+}
+
+.swipe-indicator {
+  width: 22px;
+  height: 22px;
+  background: var(--indicator-inactive);
+  border-radius: 50%;
+  box-shadow: 0 2px 12px rgba(255, 215, 90, 0.16);
+  opacity: 0.68;
+  transition: all 0.33s cubic-bezier(0.8, 0.2, 0.1, 1);
+  border: 2.5px solid transparent;
+  cursor: pointer;
+  position: relative;
+}
+.swipe-indicator.active {
+  opacity: 1;
+  border: 2.5px solid var(--indicator-active);
+  box-shadow: var(--indicator-glow);
+  background: linear-gradient(110deg, #fff6d2 0%, #ffd75a 100%);
+}
+.swipe-indicator.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: #fffbe6;
+  border-radius: 50%;
+  box-shadow: 0 0 16px #ffd75a;
+  opacity: 0.96;
+}
+
+.swipeable-cards-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 6%;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(ellipse at center, #ffd75a44 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(14px);
+}
+.swipeable-cards-wrapper::after {
+  content: "";
+  position: absolute;
+  bottom: 5%;
+  right: 10%;
+  width: 110px;
+  height: 110px;
+  background: radial-gradient(ellipse at center, #ffd75a33 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(10px);
+}
+
+@media (min-width: 650px) {
+  .swipeable-cards-wrapper {
+    max-width: 800px;
+  }
+  .swipeable-card {
+    min-height: 460px;
+    padding: 110px 68px 70px 68px;
+  }
+}
+@media (min-width: 1000px) {
+  .swipeable-cards-wrapper {
+    max-width: 1100px;
+  }
+  .swipeable-card {
+    min-height: 540px;
+    padding: 130px 94px 84px 94px;
+  }
+}
+.swipeable-cards::-webkit-scrollbar {
+  display: none;
+}
+.swipeable-cards {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
